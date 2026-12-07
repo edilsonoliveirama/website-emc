@@ -31,6 +31,10 @@ export default function Contact() {
         "",
         message,
       ];
+      // Conversão: envio do formulário. Só dispara se o visitante aceitou cookies
+      // (fbq/gtag só existem depois do consentimento, em Analytics.tsx).
+      window.fbq?.("track", "Lead", { content_name: "formulario-contato" });
+      window.gtag?.("event", "generate_lead", { form: "contato" });
       window.open(whatsappLink(lines.join("\n")), "_blank", "noopener,noreferrer");
       setStatus("sent");
       form.reset();
